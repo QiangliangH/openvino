@@ -942,7 +942,7 @@ void gguf_fill_q2_0(const GgufTensor& tensor, ov::Tensor& weights_arr, ov::Tenso
         auto* codes = weights + i * bytes_per_block_codes;
         if (dense_trits) {
             std::memset(codes, 0, bytes_per_block_codes);
-            constexpr uint8_t powers[] = {1, 3, 9, 27, 81};
+            static constexpr uint8_t powers[] = {1, 3, 9, 27, 81};
             size_t index = 0;
             const auto unpack = [&](size_t start, size_t count, size_t trits) {
                 for (size_t n = 0; n < trits; ++n) {
